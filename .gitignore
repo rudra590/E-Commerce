@@ -6,10 +6,78 @@ obj/
 # Database files
 App_Data/*.mdf
 App_Data/*.ldf
+*.mdf
+*.ldf
 
 # User-specific files
 *.user
 *.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.env
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Aa][Rr][Mm]64[Ee][Cc]/
+bld/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+**/[Bb]in/*
+
+Generated\ Files/
+[Tt]est[Rr]esult*/
+*.trx
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+*.received.*
+
+# ASP.NET, NuGet, .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+csx/
+*.build.csdef
+AppPackages/
+BundleArtifacts/
+*.pubxml
+*.publishproj
+PublishScripts/
 
 # Others
 *.log
+*.cache
+*.vspscc
+*.vssscc
+*.pidb
+*.svclog
+*.tlog
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+node_modules/
