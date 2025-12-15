@@ -1,0 +1,516 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="ClientMasterPage.master.cs" Inherits="E_Client_ClientMasterPage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <%-- <title></title>--%>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densityDpi=device-dpi" />
+    <title>Zenis- Multipurpose eCommerce HTML Template</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/mobile_menu.css">
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <link rel="stylesheet" href="assets/css/scroll_button.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/venobox.min.css">
+    <link rel="stylesheet" href="assets/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/jquery.pwstabs.css">
+    <link rel="stylesheet" href="assets/css/range_slider.css">
+    <link rel="stylesheet" href="assets/css/multiple-image-video.css">
+    <link rel="stylesheet" href="assets/css/animated_barfiller.css" />
+    <link rel="stylesheet" href="assets/css/custom_spacing.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <asp:ContentPlaceHolder ID="Head" runat="server"></asp:ContentPlaceHolder>
+    <style>
+        .Rgistrion a span {
+            color: blue;
+            padding-right: 5px;
+        }
+
+        .Rgistrion {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body class="default_home">
+    <form id="form1" runat="server">
+        <header class="header_2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-2">
+                    <div class="header_logo_area">
+                        <a href="index.html" class="header_logo">
+                            <img src="assets/images/logo_2.png" alt="Zenis" class="img-fluid w-100">
+                        </a>
+                        <div class="mobile_menu_icon d-block d-lg-none" data-bs-toggle="offcanvas"
+                            data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <span class="mobile_menu_icon"><i class="far fa-stream menu_icon_bar"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-6 col-xl-5 col-lg-5 d-none d-lg-block">
+                      <div class="d-flex align-items-center justify-content-around">
+                      
+                        <div class="input">
+                           
+                        </div>
+                 </div>
+                </div>
+                <div class="col-xxl-4 col-xl-5 col-lg-5 d-none d-lg-flex">
+                    <div class="header_support_user d-flex flex-wrap">
+                        <div class="header_support">
+                            <span class="icon">
+                                <i class="far fa-phone-alt"></i>
+                            </span>
+                            <h3>
+                                Hotline:
+                                <a href="callto:1234567890">
+                                    <span>+(402) 763 282 46</span>
+                                </a>
+                            </h3>
+                        </div>
+                    </div>
+           
+                <div class="Rgistrion">
+    <!-- Ye div sirf jab login nahi hua ho tab dikhega -->
+                    <asp:Panel ID="reg" runat="server" Visible="true">
+        <a href="Registrion.aspx"><span>Registration</span></a> /
+        <a href="LogInForn.aspx"><span>LogIn</span></a>
+                    </asp:Panel>
+
+    <!-- Ye div sirf jab login ho tab dikhega -->
+    <asp:Panel ID="Panel1" runat="server" Visible="false">
+         <a>
+        <span>Welcome, </span>
+       
+        <asp:Label ID="lblUserName" runat="server" Font-Bold="True"></asp:Label></a>
+        &nbsp;
+        </asp:Panel>
+   
+</div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+        <nav class="main_menu_2 main_menu d-none d-lg-block  h-auto">
+      <%--<div class="container">--%>
+            <div class="row">
+                <div class="col-12 d-flex flex-wrap">
+                    <div class="main_menu_area">
+                        <div class="menu_category_area">
+                            <a href="index.html" class="menu_logo d-none">
+                                <img src="assets/images/logo_2.png" alt="Zenis" class="img-fluid w-100">
+                            </a>
+                            <div class="menu_category_bar">
+                                <p>
+                                    <span>
+                                        <img src="assets/images/bar_icon_white.svg" alt="category icon">
+                                    </span>
+                                    Browse Categories
+                                </p>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <ul class="menu_cat_item">
+
+                                <asp:Repeater ID="catgoName"  runat="server" OnItemDataBound="catgoName_ItemDataBound">
+                         <itemtemplate>
+                            
+                             <li>
+                                     <a href="Shop.aspx?CatId=<%# Eval("CategoryId") %>">
+                                        <span>
+                                   <asp:Image ID="Image1" ImageUrl=<%#Eval("Icon") %> runat="server"></asp:Image>        
+                                        </span>
+                                      <%#Eval("Category") %> 
+                                 <asp:HiddenField ID="SubCate" runat="server" Value='<%# Eval("CategoryId") %>'/>
+
+                                    </a>
+                                   <ul class="menu_cat_droapdown">
+                               <asp:Repeater ID="RepSub" runat="server" OnItemDataBound="RepSub_ItemDataBound">
+                              <ItemTemplate>
+
+                                        <li><a href="Shop.aspx?CatId=<%# Eval ("CategoryId") %>&Subid=<%# Eval("SubCategoryId") %>"><%#Eval("SubCategory")%> <i class="fal fa-angle-right"></i></a>
+
+
+
+                                 <asp:HiddenField ID="HidThirdCate" runat="server" Value='<%# Eval("SubCategoryId") %>'/>
+
+                                  <ul class="sub_category">
+                                  <asp:Repeater ID="ThirdCate" runat="server">
+                                           <ItemTemplate>
+                                           <li>
+                                         <a href="Shop.aspx?CatId=<%# Eval ("CategoryId") %>&SubId=<%# Eval("SubCategoryId") %>&ThirdId=<%# Eval("ThirdCategoryId") %>"><%# Eval("ThirdCategory") %> <i class="fal fa-angle-right"></i> </a>
+                                        </li>
+                                           </ItemTemplate>
+                                                </asp:Repeater> 
+                                              </ul>
+
+                                           
+                              </ItemTemplate>
+                                  </asp:Repeater>
+                                       
+
+                                        <li><a href="shop.html">shirts <i class="fal fa-angle-right"></i></a>
+                                            
+                                        </li>
+                                       
+                                       
+                                    </ul>
+
+                             </li>
+
+                     </itemtemplate>
+                    </asp:Repeater>
+
+                                <li>
+
+                                    <a href="shop.html">
+                                        <span>
+                                            <img src="assets/images/category_list_icon_1.png" alt="category">
+                                        </span>
+                                        Men’s Fashion
+                                    </a>
+                                    <ul class="menu_cat_droapdown">
+                                        <li><a href="shop.html">shirts <i class="fal fa-angle-right"></i></a>
+                                            <ul class="sub_category">
+                                                <li><a href="shop.html">Casual Shirts</a> </li>
+                                                <li><a href="shop.html">Formal Shirts</a></li>
+                                                <li><a href="shop.html">Denim Shirts</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="shop.html">pant <i class="fal fa-angle-right"></i></a>
+                                            <ul class="sub_category">
+                                                <li><a href="shop.html">Casual Pants</a></li>
+                                                <li><a href="shop.html">Formal Trousers</a> </li>
+                                                <li><a href="shop.html">Jeans & Denim</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="shop.html">Casual Wear</a></li>
+                                        <li><a href="shop.html">Formal Attire</a></li>
+                                    </ul>
+                                </li>
+                               
+                                <li class="all_category">
+                                    <a href="category.html">View All Categories <i class="far fa-arrow-right"></i></a>
+                                </li>
+                            </ul>
+
+                            <%--menu cart item--%>
+
+                        </div>
+                        <ul class="menu_item">
+                            <li>
+                                <a href="Home.aspx">home</a>
+                              
+                            </li>
+
+                             <asp:Repeater ID="rtpMunu" runat="server">
+                                 <ItemTemplate>
+                               <li>
+                                <a href="Shop.aspx?CatId=<%#Eval("CategoryId") %>"><%#Eval("Category") %></a>
+                                   
+                
+                                    </li>
+                                  
+
+                                    
+                            </li>
+                                 </ItemTemplate>
+                             </asp:Repeater>
+                      
+             
+                            <li><a href="contact_us.html">contact</a></li>
+                        </ul>
+                        <ul class="menu_icon">
+                            <li>
+                                <a href="compare.html">
+                                    <b>
+                                        <img src="assets/images/compare_black.svg" alt="Wishlist" class="img-fluid">
+                                    </b>
+                                    <span>2</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="wishlist.html">
+                                    <b>
+                                        <img src="assets/images/love_black.svg" alt="Wishlist" class="img-fluid">
+                                    </b>
+                                    <span>5</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+                                    aria-controls="offcanvasRight">
+                                    <b>
+                                        <img src="assets/images/cart_black.svg" alt="cart" class="img-fluid">
+                                    </b>
+                                    <span>3</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="user" href="dashboard.html">
+                                    <b>
+                                        <img src="assets/images/user_icon_black.svg" alt="cart" class="img-fluid">
+                                    </b>
+                          
+                                   
+                                        <h5>Smit join</h5>
+                                </a>
+                                <ul class="user_dropdown">
+                                    <li>
+                                        <a href="dashboard.html">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
+                                            </svg>
+                                            Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="dashboard_profile.html">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                            </svg>
+                                            my account
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="MyOrder.aspx">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                                            </svg>
+                                            my order
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="dashboard_wishlist.html">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                            </svg>
+                                            wishlist
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                          <asp:Panel ID="logout" runat="server" Visible="true">
+        <asp:LinkButton ID="btnLogout" runat="server" Text="Logout" ForeColor="Red" OnClick="btnLogout_Click"></asp:LinkButton>
+
+                                          </asp:Panel>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    <%--    </div>--%>
+    </nav>
+
+        <div class="mini_cart">
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasRightLabel">my cart <span>(05)</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <i
+                            class="far fa-times"></i>
+                    </button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul>
+                        <li>
+                             <asp:Repeater runat="server" ID="reptemyCart">
+                                    <ItemTemplate>
+                            <a href="shop_details.html" class="cart_img">
+                                                        <asp:Image ID="img1" ImageUrl='<%#Eval("Photo") %>' runat="server"/>
+
+                            </a>
+                            <div class="cart_text">
+                               
+                                            <a class="cart_title" href="shop_details.html"><%# Eval("Name") %></a>
+                                <p><%# Eval("Price") %> <del>$150</del></p>
+                                
+                               
+                            
+                            </div>
+                            <a class="del_icon" href="#"><i class="fal fa-times"></i></a>
+
+
+                                               </ItemTemplate>
+                                </asp:Repeater>
+                        </li>
+                  
+                     
+                   
+                    </ul>
+                    <h5>Grandtotal <span>
+                        <asp:Label Text="text" ID="Grandtotal" runat="server" /></span></h5>
+                    <div class="minicart_btn_area">
+                        <a class="common_btn" href="Cart.aspx">view cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <asp:ContentPlaceHolder ID="ContentPlaceMiddle" runat="server"></asp:ContentPlaceHolder>
+        <footer class="footer_2 pt_100" style="background: url(assets/images/footer_2_bg_2.jpg);">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-xl-3 col-md-6 col-lg-3 wow fadeInUp" data-wow-delay=".7s">
+                    <div class="footer_2_logo_area">
+                        <a class="footer_logo" href="index.html">
+                            <img src="assets/images/footer_logo_2.png" alt="Zenis" class="img-fluid w-100">
+                        </a>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi, distinctio molestiae error
+                            ullam obcaecati dolorem inventore.</p>
+                        <ul>
+                            <li><span>Follow :</span></li>
+                            <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
+                            <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-sm-6 col-md-4 col-lg-2 wow fadeInUp" data-wow-delay="1s">
+                    <div class="footer_link">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#about">About us</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Affiliate</a></li>
+                            <li><a href="#">Career</a></li>
+                            <li><a href="#">Latest News</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-sm-6 col-md-4 col-lg-2 wow fadeInUp" data-wow-delay="1.3s">
+                    <div class="footer_link">
+                        <h3>Category</h3>
+                        <ul>
+                            <li><a href="#">Men’s Fashion</a></li>
+                            <li><a href="#">denim Collection</a></li>
+                            <li><a href="#">western wear</a></li>
+                            <li><a href="#">sport wear</a></li>
+                            <li><a href="#">fashion jewellery</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-sm-6 col-md-4 col-lg-2 wow fadeInUp" data-wow-delay="1.6s">
+                    <div class="footer_link">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">Privacy Ploicy</a></li>
+                            <li><a href="#">Terms and Condition</a></li>
+                            <li><a href="#">Return Policy</a></li>
+                            <li><a href="#">FAQ's</a></li>
+                            <li><a href="#">Become a Vendor</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-sm-6 col-md-4 col-lg-3 wow fadeInUp" data-wow-delay="1.9s">
+                    <div class="footer_link footer_logo_area">
+                        <h3>Contact Us</h3>
+                        <p>It is a long established fact that reader distracted looking layout It is a long established
+                            fact.</p>
+                        <span>
+                            <b><img src="assets/images/location_icon_white.png" alt="Map" class="img-fluid"></b>
+                            37 W 24th St, New York, NY</span>
+                        <span>
+                            <b><img src="assets/images/phone_icon_white.png" alt="Call" class="img-fluid"></b>
+                            <a href="callto:+123324587939">+123 324 5879 39</a>
+                        </span>
+                        <span>
+                            <b><img src="assets/images/mail_icon_white.png" alt="Mail" class="img-fluid"></b>
+                            <a href="mailto:support@mail.com">info@Zenis.com</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer_copyright mt_75">
+                        <p>Copyright @ <b>Zenis</b> 2025. All right reserved.</p>
+                        <ul class="payment">
+                            <li>Payment by :</li>
+                            <li>
+                                <img src="assets/images/footer_payment_icon_1.jpg" alt="payment"
+                                    class="img-fluid w-100">
+                            </li>
+                            <li>
+                                <img src="assets/images/footer_payment_icon_2.jpg" alt="payment"
+                                    class="img-fluid w-100">
+                            </li>
+                            <li>
+                                <img src="assets/images/footer_payment_icon_3.jpg" alt="payment"
+                                    class="img-fluid w-100">
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+        <asp:ContentPlaceHolder ID="content" runat="server">
+            <div class="progress-wrap">
+                <svg class="progress-circle svg-content" width="100%" height="100%" viewbox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+            </div>
+        </asp:ContentPlaceHolder>
+        <asp:ContentPlaceHolder ID="javascript" runat="server">
+        </asp:ContentPlaceHolder>
+        <!--jquery library js-->
+        <script src="assets/js/jquery-3.7.1.min.js"></script>
+        <!--bootstrap js-->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <!--font-awesome js-->
+        <script src="assets/js/Font-Awesome.js"></script>
+        <!--counter js-->
+        <script src="assets/js/jquery.waypoints.min.js"></script>
+        <script src="assets/js/jquery.countup.min.js"></script>
+        <!--nice select js-->
+        <script src="assets/js/jquery.nice-select.min.js"></script>
+        <!--select 2 js-->
+        <script src="assets/js/select2.min.js"></script>
+        <!--simply countdown js-->
+        <script src="assets/js/simplyCountdown.js"></script>
+        <!--slick slider js-->
+        <script src="assets/js/slick.min.js"></script>
+        <!--venobox js-->
+        `
+        <script src="assets/js/venobox.min.js"></script>
+        <!--wow js-->
+        <script src="assets/js/wow.min.js"></script>
+        <!--marquee js-->
+        <script src="assets/js/jquery.marquee.min.js"></script>
+        <!--pws tabs js-->
+        <script src="assets/js/jquery.pwstabs.min.js"></script>
+        <!--scroll button js-->
+        <script src="assets/js/scroll_button.js"></script>
+        <!--youtube background js-->
+        <script src="assets/js/jquery.youtube-background.min.js"></script>
+        <!--range slider js-->
+        <script src="assets/js/range_slider.js"></script>
+        <!--sticky sidebar js-->
+        <script src="assets/js/sticky_sidebar.js"></script>
+        <!--multiple image upload js-->
+        <script src="assets/js/multiple-image-video.js"></script>
+        <!--main/custom js-->
+        <script src="assets/js/custom.js"></script>
+    </form>
+</body>
+</html>
